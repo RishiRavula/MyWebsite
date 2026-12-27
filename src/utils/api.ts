@@ -1,5 +1,4 @@
 import axios from 'axios';
-import https from 'https';
 import config from '../../config.json';
 
 export const getReadme = async () => {
@@ -12,18 +11,15 @@ export const getWeather = async (city: string) => {
     const { data } = await axios.get(`https://wttr.in/${city}?ATm`);
     return data;
   } catch (error) {
-    return error;
+    return 'Unable to fetch weather right now.';
   }
 };
 
 export const getQuote = async () => {
   try {
-    const agent = new https.Agent({
-      rejectUnauthorized: false, // Disable SSL verification
-    });
-    const { data } = await axios.get('https://api.quotable.io/random', { httpsAgent: agent });
+    const { data } = await axios.get('https://api.quotable.io/random');
     return {
-      quote: `“${data.content}” — ${data.author}`,
+      quote: `"${data.content}" - ${data.author}`,
     };
   } catch (error) {
     return {
