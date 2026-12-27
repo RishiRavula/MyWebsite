@@ -16,14 +16,14 @@ export const Input = ({
   clearHistory,
 }) => {
   const onSubmit = async (event: React.KeyboardEvent<HTMLInputElement>) => {
-    const commands: [string] = history
+    const commands: string[] = history
       .map(({ command }) => command)
-      .filter((command: string) => command);
+      .filter((cmd: string) => cmd);
 
     if (event.key === 'c' && event.ctrlKey) {
       event.preventDefault();
       setCommand('');
-      setHistory('');
+      setHistory('', command);
       setLastCommandIndex(0);
     }
 
@@ -41,7 +41,9 @@ export const Input = ({
       event.preventDefault();
       setLastCommandIndex(0);
       await shell(command, setHistory, clearHistory, setCommand);
-      containerRef.current.scrollTo(0, containerRef.current.scrollHeight);
+      if (containerRef.current) {
+        containerRef.current.scrollTo(0, containerRef.current.scrollHeight);
+      }
     }
 
     if (event.key === 'ArrowUp') {
@@ -79,8 +81,8 @@ export const Input = ({
   };
 
   return (
-    <div className="flex flex-row space-x-2">
-      <label htmlFor="prompt" className="flex-shrink">
+    <div className="flex flex-row items-center space-x-2 min-w-0">
+      <label htmlFor="prompt" className="flex-shrink-0 whitespace-nowrap">
         <Ps1 />
       </label>
 
@@ -88,17 +90,20 @@ export const Input = ({
         ref={inputRef}
         id="prompt"
         type="text"
-        className={`bg-light-background dark:bg-dark-background focus:outline-none flex-grow ${
-          commandExists(command) || command === ''
-            ? 'text-dark-green'
-            : 'text-dark-red'
+        className={`bg-light-background dark:bg-dark-background focus:outline-none flex-grow min-w-0 text-base ${
+          commandExists(command.trim().toLowerCase()) || command === ''
+            ? 'text-light-green dark:text-dark-green'
+            : 'text-light-red dark:text-dark-red'
         }`}
         value={command}
         onChange={onChange}
-        autoFocus
         onKeyDown={onSubmit}
         autoComplete="off"
+        autoCapitalize="none"
+        autoCorrect="off"
         spellCheck="false"
+        enterKeyHint="send"
+        aria-label="Terminal command input"
       />
     </div>
   );

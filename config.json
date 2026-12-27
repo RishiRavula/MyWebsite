@@ -1,6 +1,6 @@
 {
-  "readmeUrl": "https://raw.githubusercontent.com/RishiRavula/RishiRavula/refs/heads/main/shortened.md",
-  "title": "Rishi's Website",
+  "readmeUrl": "https://raw.githubusercontent.com/RishiRavula/RishiRavula/main/README.md",
+  "title": "Rishi Ravula",
   "name": "Rishi Ravula",
   "ascii": "Hi! I'm Rishi",
   "social": {
@@ -8,10 +8,10 @@
     "linkedin": "rishi-ravula"
   },
   "email": "rishi.ravula@gmail.com",
-  "ps1_hostname": "myserver",
+  "ps1_hostname": "rishiravula.fyi",
   "ps1_username": "visitor",
   "repo": "https://github.com/RishiRavula/MyWebsite",
-  "resume_url": "https://github.com/RishiRavula/MyResume/tree/main",
+  "resume_url": "https://github.com/RishiRavula/MyResume/blob/main/Rishi_Ravula_Resume.pdf",
   "colors": {
     "light": {
       "background": "#F4FBF4",

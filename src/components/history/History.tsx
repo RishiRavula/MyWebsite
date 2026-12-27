@@ -8,18 +8,22 @@ export const History: React.FC<{ history: Array<HistoryInterface> }> = ({
   return (
     <>
       {history.map((entry: HistoryInterface, index: number) => (
-        <div key={entry.command + index}>
-          <div className="flex flex-row space-x-2">
-            <div className="flex-shrink">
-              <Ps1 />
+        <div key={entry.command + index} className="min-w-0">
+          {entry.command !== '' && (
+            <div className="flex flex-row flex-wrap items-baseline gap-x-2">
+              <div className="flex-shrink-0">
+                <Ps1 />
+              </div>
+
+              <div className="flex-grow min-w-0 break-words">
+                {entry.command}
+              </div>
             </div>
+          )}
 
-            <div className="flex-grow">{entry.command}</div>
-          </div>
-
-          <p
-            className="whitespace-pre-wrap mb-2"
-            style={{ lineHeight: 'normal' }}
+          <div
+            className="whitespace-pre-wrap break-words overflow-x-auto mb-3"
+            style={{ lineHeight: '1.5' }}
             dangerouslySetInnerHTML={{ __html: entry.output }}
           />
         </div>
